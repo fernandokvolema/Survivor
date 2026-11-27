@@ -1,0 +1,55 @@
+{
+  "island": {
+    "size_m": 800,
+    "max_slope_degrees": 20,
+    "grid_cell_size_m": 2,
+    "max_pieces_per_base": 400
+  },
+  "zones": [
+    {
+      "id": "praia",
+      "name": "Praia",
+      "ring": [0.85, 1.0],
+      "ground_texture": "areia",
+      "resources": ["stone", "fiber"],
+      "props": ["rocha_pequena", "coqueiro"],
+      "enemy_min_day": 1
+    },
+    {
+      "id": "floresta",
+      "name": "Floresta",
+      "ring": [0.4, 0.85],
+      "ground_texture": "grama",
+      "resources": ["wood", "fiber"],
+      "props": ["pinheiro", "carvalho", "arbusto", "grama_alta"],
+      "enemy_min_day": 1
+    },
+    {
+      "id": "pantano",
+      "name": "Pântano",
+      "ring": [0.25, 0.4],
+      "direction": "north",
+      "ground_texture": "terra",
+      "resources": ["fiber", "wood"],
+      "props": ["cogumelo", "arvore_morta", "agua_rasa"],
+      "enemy_min_day": 3,
+      "slow_modifier": 0.85
+    },
+    {
+      "id": "montanha",
+      "name": "Montanha",
+      "ring": [0.0, 0.25],
+      "ground_texture": "pedra",
+      "resources": ["stone", "iron_ore", "crystal"],
+      "props": ["rocha", "veio_ferro", "cristal"],
+      "enemy_min_day": 5
+    }
+  ],
+  "resource_nodes": {
+    "tree": { "tool": "axe", "hits": [5, 8], "drops": { "wood": [3, 6] }, "respawn": "dawn" },
+    "rock": { "tool": "pickaxe", "hits": [4, 6], "drops": { "stone": [2, 5] }, "respawn": "dawn" },
+    "iron_vein": { "tool": "pickaxe", "hits": [8, 8], "drops": { "iron_ore": [2, 4] }, "respawn_seconds": 300 },
+    "grass": { "tool": "sickle", "hits": [1, 1], "instant": true, "drops": { "fiber": [1, 2] }, "respawn_seconds": 60 },
+    "crystal_node": { "tool": "pickaxe", "hits": [6, 6], "drops": { "crystal": [1, 1] }, "respawn": "never" }
+  }
+}

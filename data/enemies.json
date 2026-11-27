@@ -1,0 +1,126 @@
+[
+  {
+    "id": "slime",
+    "name": "Slime",
+    "hp": 20,
+    "damage": 5,
+    "speed": 2.5,
+    "attack_range": 1.5,
+    "spawn": ["day", "night"],
+    "min_day": 1,
+    "behavior": "chase",
+    "ignores_base": true,
+    "drops": [
+      { "item": "slime_goo", "chance": 1.0, "count": [1, 1] },
+      { "item": "crystal", "chance": 0.05, "count": [1, 1] }
+    ]
+  },
+  {
+    "id": "skeleton",
+    "name": "Esqueleto",
+    "hp": 60,
+    "damage": 12,
+    "speed": 3.5,
+    "attack_range": 1.8,
+    "spawn": ["night"],
+    "min_day": 1,
+    "behavior": "chase_and_break_walls",
+    "ignores_base": false,
+    "drops": [
+      { "item": "stone", "chance": 0.8, "count": [1, 2] },
+      { "item": "fiber", "chance": 0.8, "count": [1, 2] },
+      { "item": "iron_ore", "chance": 0.2, "count": [1, 1] }
+    ]
+  },
+  {
+    "id": "wolf",
+    "name": "Lobo",
+    "hp": 40,
+    "damage": 10,
+    "speed": 6.0,
+    "attack_range": 1.6,
+    "spawn": ["night"],
+    "min_day": 1,
+    "max_day": 5,
+    "group": [3, 6],
+    "behavior": "chase",
+    "ignores_base": false,
+    "drops": [
+      { "item": "meat", "chance": 1.0, "count": [1, 1] }
+    ]
+  },
+  {
+    "id": "archer",
+    "name": "Arqueiro",
+    "hp": 50,
+    "damage": 15,
+    "speed": 3.0,
+    "attack_range": 12.0,
+    "ranged": true,
+    "spawn": ["night"],
+    "min_day": 4,
+    "behavior": "kite_and_shoot",
+    "ignores_base": false,
+    "drops": [
+      { "item": "fiber", "chance": 0.6, "count": [1, 2] },
+      { "item": "wood", "chance": 0.6, "count": [1, 2] }
+    ]
+  },
+  {
+    "id": "golem",
+    "name": "Golem de pedra",
+    "hp": 300,
+    "damage": 30,
+    "speed": 2.0,
+    "attack_range": 2.2,
+    "spawn": ["night"],
+    "min_day": 7,
+    "behavior": "break_walls",
+    "ignores_base": false,
+    "drops": [
+      { "item": "stone", "chance": 1.0, "count": [3, 5] },
+      { "item": "iron_ore", "chance": 1.0, "count": [2, 2] }
+    ]
+  },
+  {
+    "id": "ogre",
+    "name": "Ogro (Tanque)",
+    "hp": 600,
+    "damage": 40,
+    "damage_aoe": 25,
+    "speed": 2.5,
+    "attack_range": 2.5,
+    "spawn": ["night"],
+    "min_day": 9,
+    "elite": true,
+    "behavior": "chase_and_break_walls",
+    "ignores_base": false,
+    "drops": [
+      { "item": "iron_ore", "chance": 1.0, "count": [3, 3] },
+      { "item": "essence", "chance": 1.0, "count": [1, 1] }
+    ]
+  },
+  {
+    "id": "boss_ninho",
+    "name": "Boss Ninho",
+    "hp": 2500,
+    "damage": 50,
+    "damage_aoe": 25,
+    "speed": 3.0,
+    "attack_range": 3.0,
+    "spawn": ["boss"],
+    "min_day": 10,
+    "boss": true,
+    "phases": [
+      { "hp_percent": 0.75, "ability": "spawn_slimes" },
+      { "hp_percent": 0.5, "ability": "charge" },
+      { "hp_percent": 0.25, "ability": "summon_skeletons" }
+    ],
+    "behavior": "boss_phases",
+    "ignores_base": false,
+    "drops": [
+      { "item": "essence", "chance": 1.0, "count": [3, 3] },
+      { "item": "crystal", "chance": 1.0, "count": [2, 2] }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "cycle": {
+    "day_seconds": 180,
+    "night_seconds": 60,
+    "warning_seconds": 20,
+    "days_to_win": 10,
+    "repair_on_dawn_percent": 0.25
+  },
+  "spawn": {
+    "formula_base": 2,
+    "formula_per_day": 1.5,
+    "max_simultaneous": 60,
+    "spawn_point_tag": "EnemySpawnPoint",
+    "respawn_iron_minutes": 5,
+    "respawn_grass_seconds": 60
+  },
+  "death_penalty": {
+    "keep_base_inventory_percent": 0.3
+  },
+  "days": [
+    { "day": 1, "weights": { "slime": 70, "wolf": 30 } },
+    { "day": 2, "weights": { "slime": 65, "wolf": 35 } },
+    { "day": 3, "weights": { "slime": 55, "wolf": 30, "skeleton": 15 } },
+    { "day": 4, "weights": { "slime": 45, "wolf": 25, "skeleton": 20, "archer": 10 } },
+    { "day": 5, "weights": { "slime": 45, "wolf": 20, "skeleton": 25, "archer": 10 } },
+    { "day": 6, "weights": { "slime": 40, "skeleton": 30, "archer": 20, "wolf": 10 } },
+    { "day": 7, "weights": { "slime": 35, "skeleton": 30, "archer": 15, "golem": 20 } },
+    { "day": 8, "weights": { "slime": 35, "skeleton": 25, "archer": 15, "golem": 25 } },
+    { "day": 9, "weights": { "slime": 30, "skeleton": 25, "archer": 15, "golem": 20, "ogre": 10 } },
+    { "day": 10, "weights": { "skeleton": 60, "archer": 40 }, "boss": "boss_ninho" }
+  ]
+}

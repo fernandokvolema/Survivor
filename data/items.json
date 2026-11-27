@@ -1,0 +1,36 @@
+[
+  { "id": "wood", "name": "Madeira", "stack": 50, "category": "resource" },
+  { "id": "stone", "name": "Pedra", "stack": 50, "category": "resource" },
+  { "id": "fiber", "name": "Fibra", "stack": 50, "category": "resource" },
+  { "id": "iron_ore", "name": "Minério de ferro", "stack": 30, "category": "resource" },
+  { "id": "crystal", "name": "Cristal", "stack": 10, "category": "resource" },
+  { "id": "meat", "name": "Carne", "stack": 20, "category": "consumable", "heal": 15 },
+  { "id": "essence", "name": "Essência", "stack": 10, "category": "resource" },
+  { "id": "slime_goo", "name": "Gosma", "stack": 20, "category": "resource" },
+
+  { "id": "axe_stone", "name": "Machado de pedra", "stack": 1, "category": "tool", "tool_type": "axe", "damage_to_trees": 8, "damage": 6 },
+  { "id": "pickaxe_stone", "name": "Picareta de pedra", "stack": 1, "category": "tool", "tool_type": "pickaxe", "damage_to_rocks": 8, "damage": 5 },
+  { "id": "sickle", "name": "Foice", "stack": 1, "category": "tool", "tool_type": "sickle", "damage_to_grass": 10, "damage": 4 },
+
+  { "id": "iron_sword", "name": "Espada de ferro", "stack": 1, "category": "weapon", "damage": 20 },
+
+  { "id": "potion_heal", "name": "Poção de cura", "stack": 5, "category": "consumable", "heal": 40 },
+
+  { "id": "floor_wood", "name": "Piso de madeira", "stack": 50, "category": "building" },
+  { "id": "floor_stone", "name": "Piso de pedra", "stack": 50, "category": "building" },
+  { "id": "wall_wood", "name": "Parede de madeira", "stack": 50, "category": "building" },
+  { "id": "wall_stone", "name": "Parede de pedra", "stack": 50, "category": "building" },
+  { "id": "wall_half_wood", "name": "Meia-parede de madeira", "stack": 50, "category": "building" },
+  { "id": "window_wood", "name": "Parede com janela", "stack": 50, "category": "building" },
+  { "id": "door_wood", "name": "Porta de madeira", "stack": 20, "category": "building" },
+  { "id": "roof_wood", "name": "Telhado de madeira", "stack": 50, "category": "building" },
+  { "id": "roof_straw", "name": "Telhado de palha", "stack": 50, "category": "building" },
+  { "id": "campfire", "name": "Fogueira", "stack": 5, "category": "building" },
+  { "id": "chest", "name": "Baú", "stack": 10, "category": "building" },
+  { "id": "workbench", "name": "Bancada", "stack": 5, "category": "building" },
+  { "id": "forge", "name": "Forja", "stack": 5, "category": "building" },
+  { "id": "bed", "name": "Cama", "stack": 5, "category": "building" },
+  { "id": "spike_trap", "name": "Armadilha de espinho", "stack": 20, "category": "building" },
+  { "id": "thorn_wall", "name": "Muro de espinhos", "stack": 20, "category": "building" },
+  { "id": "watchtower", "name": "Torre de vigia", "stack": 5, "category": "building" }
+]

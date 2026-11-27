@@ -1,0 +1,27 @@
+[
+  { "id": "axe_stone", "output": "axe_stone", "output_count": 1, "inputs": { "stone": 2, "wood": 1, "fiber": 1 }, "station": null },
+  { "id": "pickaxe_stone", "output": "pickaxe_stone", "output_count": 1, "inputs": { "stone": 3, "wood": 2, "fiber": 1 }, "station": null },
+  { "id": "sickle", "output": "sickle", "output_count": 1, "inputs": { "stone": 2, "wood": 1, "fiber": 1 }, "station": null },
+
+  { "id": "potion_heal", "output": "potion_heal", "output_count": 1, "inputs": { "meat": 1, "fiber": 2 }, "station": "campfire" },
+  { "id": "iron_sword", "output": "iron_sword", "output_count": 1, "inputs": { "iron_ore": 3, "wood": 1, "fiber": 1 }, "station": "forge" },
+
+  { "id": "floor_wood", "output": "floor_wood", "output_count": 1, "inputs": { "wood": 3 }, "station": null },
+  { "id": "floor_stone", "output": "floor_stone", "output_count": 1, "inputs": { "stone": 3 }, "station": null },
+  { "id": "wall_wood", "output": "wall_wood", "output_count": 1, "inputs": { "wood": 4 }, "station": null },
+  { "id": "wall_stone", "output": "wall_stone", "output_count": 1, "inputs": { "stone": 4 }, "station": null },
+  { "id": "wall_half_wood", "output": "wall_half_wood", "output_count": 1, "inputs": { "wood": 2 }, "station": null },
+  { "id": "window_wood", "output": "window_wood", "output_count": 1, "inputs": { "wood": 3, "fiber": 1 }, "station": null },
+  { "id": "door_wood", "output": "door_wood", "output_count": 1, "inputs": { "wood": 3, "fiber": 1 }, "station": null },
+  { "id": "roof_wood", "output": "roof_wood", "output_count": 1, "inputs": { "wood": 4 }, "station": null },
+  { "id": "roof_straw", "output": "roof_straw", "output_count": 1, "inputs": { "fiber": 4, "wood": 1 }, "station": null },
+
+  { "id": "campfire", "output": "campfire", "output_count": 1, "inputs": { "wood": 5, "stone": 3 }, "station": null },
+  { "id": "chest", "output": "chest", "output_count": 1, "inputs": { "wood": 10 }, "station": "workbench" },
+  { "id": "workbench", "output": "workbench", "output_count": 1, "inputs": { "wood": 8, "stone": 2 }, "station": null },
+  { "id": "forge", "output": "forge", "output_count": 1, "inputs": { "stone": 5, "iron_ore": 3 }, "station": "workbench" },
+  { "id": "bed", "output": "bed", "output_count": 1, "inputs": { "fiber": 4, "wood": 2 }, "station": null },
+  { "id": "spike_trap", "output": "spike_trap", "output_count": 1, "inputs": { "wood": 3, "iron_ore": 2 }, "station": "workbench" },
+  { "id": "thorn_wall", "output": "thorn_wall", "output_count": 1, "inputs": { "wood": 5, "fiber": 3 }, "station": "workbench" },
+  { "id": "watchtower", "output": "watchtower", "output_count": 1, "inputs": { "wood": 10, "stone": 4 }, "station": "workbench" }
+]

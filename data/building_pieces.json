@@ -1,0 +1,23 @@
+[
+  { "id": "floor_wood", "name": "Piso de madeira", "category": "foundation", "material": "wood", "cost": { "wood": 3 }, "hp": 200, "cell": [2, 1, 2], "support": "ground" },
+  { "id": "floor_stone", "name": "Piso de pedra", "category": "foundation", "material": "stone", "cost": { "stone": 3 }, "hp": 500, "cell": [2, 1, 2], "support": "ground" },
+
+  { "id": "wall_wood", "name": "Parede de madeira", "category": "wall", "material": "wood", "cost": { "wood": 4 }, "hp": 200, "cell": [2, 2, 1], "support": "floor_or_wall_below" },
+  { "id": "wall_stone", "name": "Parede de pedra", "category": "wall", "material": "stone", "cost": { "stone": 4 }, "hp": 500, "cell": [2, 2, 1], "support": "floor_or_wall_below" },
+  { "id": "wall_half_wood", "name": "Meia-parede", "category": "wall", "material": "wood", "cost": { "wood": 2 }, "hp": 200, "cell": [2, 1, 1], "support": "floor_or_wall_below" },
+  { "id": "window_wood", "name": "Parede com janela", "category": "wall", "material": "wood", "cost": { "wood": 3, "fiber": 1 }, "hp": 200, "cell": [2, 2, 1], "support": "floor_or_wall_below" },
+  { "id": "door_wood", "name": "Porta de madeira", "category": "wall", "material": "wood", "cost": { "wood": 3, "fiber": 1 }, "hp": 200, "cell": [2, 2, 1], "support": "floor_or_wall_below" },
+
+  { "id": "roof_wood", "name": "Telhado de madeira", "category": "roof", "material": "wood", "cost": { "wood": 4 }, "hp": 200, "cell": [2, 1, 2], "support": "walls_3_sides" },
+  { "id": "roof_straw", "name": "Telhado de palha", "category": "roof", "material": "fiber", "cost": { "fiber": 4, "wood": 1 }, "hp": 150, "cell": [2, 1, 2], "support": "walls_3_sides" },
+
+  { "id": "campfire", "name": "Fogueira", "category": "furniture", "material": "stone", "cost": { "wood": 5, "stone": 3 }, "hp": 100, "cell": [1, 1, 1], "support": "floor" },
+  { "id": "chest", "name": "Baú", "category": "furniture", "material": "wood", "cost": { "wood": 10 }, "hp": 150, "cell": [1, 1, 1], "support": "floor" },
+  { "id": "workbench", "name": "Bancada", "category": "furniture", "material": "wood", "cost": { "wood": 8, "stone": 2 }, "hp": 200, "cell": [2, 1, 1], "support": "floor" },
+  { "id": "forge", "name": "Forja", "category": "furniture", "material": "stone", "cost": { "stone": 5, "iron_ore": 3 }, "hp": 500, "cell": [1, 1, 1], "support": "floor" },
+  { "id": "bed", "name": "Cama", "category": "furniture", "material": "wood", "cost": { "fiber": 4, "wood": 2 }, "hp": 100, "cell": [1, 1, 2], "support": "floor" },
+
+  { "id": "spike_trap", "name": "Armadilha de espinho", "category": "defense", "material": "wood", "cost": { "wood": 3, "iron_ore": 2 }, "hp": 150, "cell": [2, 1, 2], "support": "floor_or_ground" },
+  { "id": "watchtower", "name": "Torre de vigia", "category": "defense", "material": "wood", "cost": { "wood": 10, "stone": 4 }, "hp": 300, "cell": [2, 3, 2], "support": "ground" },
+  { "id": "thorn_wall", "name": "Muro de espinhos", "category": "defense", "material": "wood", "cost": { "wood": 5, "fiber": 3 }, "hp": 200, "cell": [2, 2, 1], "support": "floor_or_wall_below" }
+]

@@ -1,0 +1,24 @@
+# Godot 4
+.godot/
+*.translation
+
+# Exportas / builds do jogo
+export/
+build/
+*.pck
+*.zip
+
+# Ferramentas locais (binário do Godot, fontes compiladas, downloads)
+.tools/
+
+# Sistema / editor
+.DS_Store
+*.swp
+*~
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Observação: arquivos *.import ao lado dos assets SÃO versionados (convenção do Godot).
