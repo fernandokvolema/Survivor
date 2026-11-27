@@ -18,7 +18,11 @@ func _get_name() -> String:
 	
 func _begin_customize_resources(platform: EditorExportPlatform, features: PackedStringArray) -> bool:
 	# Godot caches exports based on this hash, so ensure we update on every version minimum
-	_hash = plugin.terrain.get_version()
+	# PATCH Godot 4.7: em export headless sem nó Terrain3D na cena, plugin.terrain é Nil.
+	if plugin != null and "terrain" in plugin and plugin.terrain != null:
+		_hash = plugin.terrain.get_version()
+	else:
+		_hash = "terrain3d"
 	for feat: String in features:
 		_hash += feat
 	_hash += platform.to_string()

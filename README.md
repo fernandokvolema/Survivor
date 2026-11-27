@@ -26,7 +26,20 @@ godot --headless --path . -s addons/gut/gut_cmdln.gd -gexit
 
 # Validar data/*.json sem Godot:
 python3 tools/validate_json.py
+
+# Exportar para Web/HTML5 (requer export templates 4.7.2 instalados):
+godot --headless --path . --export-release "Web" build/web/index.html
 ```
+
+### ▶ Jogar no navegador
+
+```bash
+godot --headless --path . --export-release "Web" build/web/index.html
+python3 tools/project_viewer.py 8000   # abre em http://localhost:8000 → botão ▶ JOGAR
+```
+
+Controles: **WASD** mover · **Shift** correr (gasta stamina) · **Espaço** pular ·
+**Clique** na tela captura o mouse (olhar) · **Esc** solta o mouse.
 
 ## Estrutura
 
@@ -36,7 +49,7 @@ data/        itens, receitas, inimigos, ondas, peças de construção, biomas (f
 scenes/      main.tscn + world/player/enemies/building/ui
 scripts/     player, enemies, building, inventory, world, autoload (EventBus/GameState/SaveSystem)
 tests/       testes GUT (test_data, test_game_state)
-tools/       validate_json.py
+tools/       validate_json.py · build_terrain3d.sh · project_viewer.py (visualizador+jogo)
 LICENSES/    registro de licenças de assets de terceiros
 ```
 
@@ -45,7 +58,9 @@ LICENSES/    registro de licenças de assets de terceiros
 | Etapa | Status |
 |---|---|
 | 0. Setup (projeto, addons, testes) | ✅ |
-| 1–14. jogador, mundo, coleta, inventário, crafting, construção, inimigos, ondas, boss, polimento, export | ⏳ |
+| 1. Jogador (movimento, câmera de ombro, pulo, stamina, HUD) | ✅ |
+| Exportação Web (HTML5) — build jogável no navegador | ✅ |
+| 2–14. mundo, coleta, inventário, crafting, construção, inimigos, ondas, boss, polimento | ⏳ |
 
 ## Notas de ambiente (sandbox)
 

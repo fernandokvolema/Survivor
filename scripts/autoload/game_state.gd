@@ -11,6 +11,7 @@ const DATA := {
 	"waves": "res://data/waves.json",
 	"building_pieces": "res://data/building_pieces.json",
 	"biomes": "res://data/biomes.json",
+	"player": "res://data/player.json",
 }
 
 # Dados carregados do data/
@@ -20,6 +21,7 @@ var enemies: Dictionary = {}
 var waves: Dictionary = {}
 var building_pieces: Dictionary = {}
 var biomes: Dictionary = {}
+var player_config: Dictionary = {}
 
 # Estado da run
 var current_day: int = 1
@@ -48,6 +50,11 @@ func load_all_data() -> void:
 	for entry: Dictionary in _load_json_array(DATA["building_pieces"]):
 		building_pieces[str(entry.get("id", ""))] = entry
 	biomes = _load_json_dict(DATA["biomes"])
+	player_config = _load_json_dict(DATA["player"])
+
+
+func get_player_config() -> Dictionary:
+	return player_config
 
 
 func get_item(item_id: String) -> Dictionary:

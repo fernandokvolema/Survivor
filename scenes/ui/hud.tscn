@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="LabelSettings" id="hint_label_settings"]
+font_size = 14
+font_color = Color(0.9, 0.93, 0.97, 0.9)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Root"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 276.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HealthBar" type="ProgressBar" parent="Root/TopLeft"]
+custom_minimum_size = Vector2(240, 20)
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="Root/TopLeft"]
+custom_minimum_size = Vector2(240, 14)
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Hint" type="Label" parent="Root/TopLeft"]
+mouse_filter = 2
+text = "WASD mover · Shift correr · Espaço pular · Clique p/ mouse · Esc soltar"
+label_settings = SubResource("hint_label_settings")

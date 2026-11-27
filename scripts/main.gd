@@ -3,4 +3,4 @@ extends Node3D
 
 
 func _ready() -> void:
-	print("Ilha Sobrevivente: cena principal carregada (Etapa 0 — Setup).")
+	print("Ilha Sobrevivente: cena principal carregada (Etapa 1 — Jogador).")

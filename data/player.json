@@ -1,0 +1,22 @@
+{
+  "health": 100,
+  "health_max": 250,
+  "stamina": 100,
+  "stamina_max": 200,
+  "move_speed": 5.0,
+  "move_speed_max": 7.5,
+  "sprint_speed": 7.0,
+  "jump_velocity": 4.5,
+  "gravity": 9.8,
+  "stamina_drain_per_second": 18.0,
+  "stamina_regen_per_second": 14.0,
+  "stamina_regen_delay_seconds": 0.8,
+  "mouse_sensitivity": 0.0028,
+  "camera": {
+    "arm_length": 3.5,
+    "shoulder_offset": 0.55,
+    "height_offset": 0.15,
+    "pitch_min": -1.1,
+    "pitch_max": 0.55
+  }
+}
