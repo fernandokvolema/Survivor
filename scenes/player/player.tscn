@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_pl"]
 
@@ -19,6 +19,14 @@ size = Vector3(0.18, 0.12, 0.35)
 [sub_resource type="StandardMaterial3D" id="nose_mat"]
 albedo_color = Color(0.12, 0.2, 0.14, 1)
 
+[sub_resource type="BoxMesh" id="sword_mesh"]
+size = Vector3(0.07, 0.07, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="sword_mat"]
+albedo_color = Color(0.75, 0.78, 0.85, 1)
+metallic = 0.7
+roughness = 0.3
+
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_pl")
 
@@ -35,6 +43,14 @@ surface_material_override/0 = SubResource("mat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.38)
 mesh = SubResource("nose_mesh")
 surface_material_override/0 = SubResource("nose_mat")
+
+[node name="SwordPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.0, -0.1)
+
+[node name="Sword" type="MeshInstance3D" parent="SwordPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("sword_mesh")
+surface_material_override/0 = SubResource("sword_mat")
 
 [node name="CameraArm" type="SpringArm3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)

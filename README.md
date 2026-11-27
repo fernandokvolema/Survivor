@@ -39,7 +39,8 @@ python3 tools/project_viewer.py 8000   # abre em http://localhost:8000 → botã
 ```
 
 Controles: **WASD** mover · **Shift** correr (gasta stamina) · **Espaço** pular ·
-**Clique** na tela captura o mouse (olhar) · **Esc** solta o mouse.
+**Clique** na tela captura o mouse (olhar) e **atkaca** com a espada · **Esc** solta o mouse.
+O visualizador também tem um **preview ao vivo** na barra lateral esquerda (iframe do jogo).
 
 ## Estrutura
 

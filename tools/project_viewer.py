@@ -76,8 +76,16 @@ PAGE = r"""<!DOCTYPE html>
   header b { color:var(--accent); font-size:15px; }
   header span { color:var(--muted); font-size:12px; }
   #layout { display:flex; height:calc(100vh - 43px); }
-  #tree { width:300px; min-width:220px; overflow:auto; background:var(--panel);
-          border-right:1px solid var(--border); padding:8px 4px; }
+  #sidebar { width:330px; min-width:250px; display:flex; flex-direction:column;
+             background:var(--panel); border-right:1px solid var(--border); }
+  #previewBox { border-bottom:1px solid var(--border); }
+  #pvBar { display:flex; justify-content:space-between; align-items:center;
+           padding:6px 10px; font-size:12px; color:var(--muted); }
+  #pvActions a, #pvActions button { color:var(--accent); background:none; border:none;
+           cursor:pointer; font-size:15px; text-decoration:none; margin-left:10px; padding:0; }
+  #pvFrame { width:100%; aspect-ratio:4/3; border:0; background:#000; display:block; }
+  #previewBox.collapsed #pvFrame { display:none; }
+  #tree { flex:1; overflow:auto; padding:8px 4px; }
   #view { flex:1; overflow:auto; padding:18px 26px; }
   details { margin:0; }
   summary { cursor:pointer; user-select:none; padding:2px 6px; border-radius:6px; color:#aeb9cc; }
@@ -118,7 +126,19 @@ PAGE = r"""<!DOCTYPE html>
   <a id="play" href="/play/index.html" target="_blank" rel="noopener">▶ JOGAR</a>
 </header>
 <div id="layout">
-  <nav id="tree">Carregando…</nav>
+  <nav id="sidebar">
+    <div id="previewBox">
+      <div id="pvBar">
+        <span>🎮 Preview ao vivo</span>
+        <span id="pvActions">
+          <a href="/play/index.html" target="_blank" rel="noopener" title="Abrir em tela cheia">⛶</a>
+          <button id="pvToggle" title="Recolher/expandir">–</button>
+        </span>
+      </div>
+      <iframe id="pvFrame" src="/play/index.html" allow="pointer-lock; fullscreen" title="Jogo"></iframe>
+    </div>
+    <div id="tree">Carregando…</div>
+  </nav>
   <main id="view">
     <div class="banner">
       📂 Este é o <b>código-fonte</b> do projeto. Para <b>rodar o jogo/editor</b>, clone o
@@ -249,6 +269,12 @@ document.addEventListener("click", e => {
   let count = 0; const walk = n => { if(n.type==="file") count++; (n.children||[]).forEach(walk); };
   walk(tree);
   $("#stats").textContent = count + " arquivos versionados";
+  document.getElementById("pvToggle").onclick = () => {
+    const box = document.getElementById("previewBox");
+    box.classList.toggle("collapsed");
+    document.getElementById("pvToggle").textContent =
+      box.classList.contains("collapsed") ? "+" : "–";
+  };
   openFile("README.md");
 })();
 </script>

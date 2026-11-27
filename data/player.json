@@ -12,11 +12,23 @@
   "stamina_regen_per_second": 14.0,
   "stamina_regen_delay_seconds": 0.8,
   "mouse_sensitivity": 0.0028,
+  "attack_damage": 10.0,
+  "attack_cooldown": 0.45,
+  "attack_range": 1.4,
+  "movement": {
+    "ground_accel": 14.0,
+    "air_accel": 5.0,
+    "coyote_time": 0.12,
+    "jump_buffer_time": 0.12,
+    "bob_amplitude": 0.035
+  },
   "camera": {
     "arm_length": 3.5,
     "shoulder_offset": 0.55,
     "height_offset": 0.15,
     "pitch_min": -1.1,
-    "pitch_max": 0.55
+    "pitch_max": 0.55,
+    "fov_normal": 70.0,
+    "fov_sprint": 78.0
   }
 }
