@@ -51,5 +51,32 @@
     "iron_vein": { "tool": "pickaxe", "hits": [8, 8], "drops": { "iron_ore": [2, 4] }, "respawn_seconds": 300 },
     "grass": { "tool": "sickle", "hits": [1, 1], "instant": true, "drops": { "fiber": [1, 2] }, "respawn_seconds": 60 },
     "crystal_node": { "tool": "pickaxe", "hits": [6, 6], "drops": { "crystal": [1, 1] }, "respawn": "never" }
+  },
+  "generation": {
+    "seed": 1337,
+    "resolution": 160,
+    "noise_scale": 0.0045,
+    "noise_octaves": 4,
+    "height_scale": 42.0,
+    "mountain_height": 70.0,
+    "mountain_radius": 95.0,
+    "water_level": 0.0,
+    "spawn": { "x": 0.0, "z": 200.0, "clearing_radius": 24.0, "flat_height": 8.0 },
+    "palette": {
+      "praia": [0.87, 0.77, 0.55],
+      "floresta": [0.33, 0.55, 0.28],
+      "pantano": [0.34, 0.4, 0.24],
+      "montanha": [0.52, 0.52, 0.55],
+      "submerso": [0.68, 0.62, 0.45]
+    },
+    "props": {
+      "pinheiro": { "count": 550, "zones": ["floresta"], "max_slope": 35, "scale": [0.7, 1.5] },
+      "carvalho": { "count": 280, "zones": ["floresta"], "max_slope": 30, "scale": [0.8, 1.3] },
+      "palmeira": { "count": 70, "zones": ["praia"], "max_slope": 18, "scale": [0.9, 1.4] },
+      "arvore_morta": { "count": 90, "zones": ["pantano", "floresta"], "max_slope": 25, "scale": [0.9, 1.3] },
+      "rocha": { "count": 380, "zones": ["praia", "montanha", "pantano"], "max_slope": 45, "scale": [0.5, 2.2] },
+      "arbusto": { "count": 420, "zones": ["floresta", "pantano"], "max_slope": 30, "scale": [0.6, 1.4] },
+      "cristal": { "count": 55, "zones": ["montanha"], "max_slope": 40, "scale": [0.6, 1.6] }
+    }
   }
 }

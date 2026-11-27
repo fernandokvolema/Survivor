@@ -5,6 +5,9 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = $Root/TopLeft/HealthBar
 @onready var stamina_bar: ProgressBar = $Root/TopLeft/StaminaBar
 @onready var hurt_flash: ColorRect = $HurtFlash
+@onready var fps_label: Label = $Root/FPS
+
+var _fps_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -14,6 +17,13 @@ func _ready() -> void:
 	EventBus.health_changed.connect(_on_health_changed)
 	EventBus.stamina_changed.connect(_on_stamina_changed)
 	EventBus.player_damaged.connect(_on_player_damaged)
+
+
+func _process(delta: float) -> void:
+	_fps_timer -= delta
+	if _fps_timer <= 0.0:
+		_fps_timer = 0.5
+		fps_label.text = "%d FPS" % Engine.get_frames_per_second()
 
 
 func _on_health_changed(current: float, max_value: float) -> void:

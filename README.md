@@ -60,8 +60,15 @@ LICENSES/    registro de licenças de assets de terceiros
 |---|---|
 | 0. Setup (projeto, addons, testes) | ✅ |
 | 1. Jogador (movimento, câmera de ombro, pulo, stamina, HUD) | ✅ |
+| 2. Mundo (ilha procedural 800 m, 4 biomas, ~2.000 props em MultiMesh, água) | ✅ |
 | Exportação Web (HTML5) — build jogável no navegador | ✅ |
-| 2–14. mundo, coleta, inventário, crafting, construção, inimigos, ondas, boss, polimento | ⏳ |
+| 3–14. coleta, inventário, crafting, construção, inimigos, ondas, boss, polimento | ⏳ |
+
+> **Nota (Etapa 2):** o GDD sugere Terrain3D + Proton Scatter, mas o Terrain3D é
+> GDExtension sem build Web (exige Emscripten) e o scatter é ferramenta de editor.
+> Como o jogo é visualizado via export Web, a ilha é gerada **proceduralmente em
+> GDScript** (`scripts/world/island_generator.gd`) com os parâmetros de
+> `data/biomes.json` → `generation`. Os addons seguem instalados para uso no editor.
 
 ## Notas de ambiente (sandbox)
 

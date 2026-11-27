@@ -59,6 +59,13 @@ git lfs install
 
 Neste sandbox o `git-lfs` não está disponível (apt bloqueado) — binários pequenos (< 100 MB) vão por git normal.
 
+## Mundo (Etapa 2)
+
+- Ilha **procedural** em `scripts/world/island_generator.gd` (classe `IslandGenerator`): altura, biomas e scatter de props — tudo determinístico por seed e parametrizado por `data/biomes.json` → `generation`.
+- Motivo: Terrain3D é GDExtension sem build Web (sem Emscripten aqui) e o jogo é visto via export Web. Addons seguem instalados para uso no editor.
+- Props são **MultiMesh** (~2.000 instâncias): nunca instanciar MeshInstance3D um a um.
+- Regras de teste: qualquer mudança em `generation` mantém os testes de `tests/test_island.gd` (determinismo, spawn plano, zonas, 80% dos counts).
+
 ## Addons e patches locais
 
 - `addons/terrain_3d` veio da tag `v1.1.0-stable` + `.so` compilado via `tools/build_terrain3d.sh`.

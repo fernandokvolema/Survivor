@@ -124,10 +124,36 @@ def main() -> int:
         zones = biomes.get("zones", [])
         if len(zones) != 4:
             err(f"biomes.json: esperado 4 zonas, obtido {len(zones)}")
+        zone_ids = set()
         for zone in zones:
+            zone_ids.add(zone.get("id"))
             for resource in zone.get("resources", []):
                 if resource not in item_ids:
                     err(f"biomes.json: zona {zone.get('id')} referencia recurso desconhecido — {resource}")
+
+        gen = biomes.get("generation")
+        if not isinstance(gen, dict):
+            err("biomes.json: bloco generation ausente (ilha procedural)")
+        else:
+            if int(gen.get("resolution", 0)) <= 32:
+                err("biomes.json: generation.resolution deve ser > 32")
+            spawn = gen.get("spawn") or {}
+            if float(spawn.get("flat_height", 0)) <= 0:
+                err("biomes.json: spawn.flat_height deve ser > 0")
+            if float(spawn.get("clearing_radius", 0)) <= 0:
+                err("biomes.json: spawn.clearing_radius deve ser > 0")
+            props = gen.get("props") or {}
+            if not props:
+                err("biomes.json: generation.props vazio")
+            for prop_id, cfg in props.items():
+                if int(cfg.get("count", 0)) <= 0:
+                    err(f"biomes.json: prop {prop_id} com count <= 0")
+                for zone in cfg.get("zones", []):
+                    if zone not in zone_ids:
+                        err(f"biomes.json: prop {prop_id} em zona desconhecida — {zone}")
+                scale = cfg.get("scale", [0, 0])
+                if len(scale) != 2 or float(scale[0]) <= 0 or float(scale[1]) < float(scale[0]):
+                    err(f"biomes.json: prop {prop_id} com scale inválido — {scale}")
 
     if ERRORS:
         print(f"✗ {len(ERRORS)} problema(s) encontrado(s):\n")

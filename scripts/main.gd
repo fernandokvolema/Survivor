@@ -1,6 +1,10 @@
 extends Node3D
-## Cena principal de teste — Etapa 0 (Setup) do roadmap (GDD seção 13).
+## Cena principal — Etapa 2 (GDD §13): mundo + jogador + HUD.
 
 
 func _ready() -> void:
-	print("Ilha Sobrevivente: cena principal carregada (Etapa 1 — Jogador).")
+	# Posiciona o jogador no spawn definido pelo gerador da ilha
+	var spawn := get_node_or_null("World/PlayerSpawn")
+	if spawn != null and has_node("Player"):
+		$Player.global_position = spawn.global_position
+	print("Ilha Sobrevivente: mundo carregado (Etapa 2 — Mundo).")
