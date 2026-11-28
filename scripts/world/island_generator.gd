@@ -151,6 +151,7 @@ func build_mesh() -> ArrayMesh:
 
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)  # flat shading: normais por face (não suavizadas)
 	for iz in res:
 		for ix in res:
 			var x0 := -half + ix * step
@@ -165,7 +166,8 @@ func build_mesh() -> ArrayMesh:
 			var b := Vector3(x1, h10, z0)
 			var c := Vector3(x0, h01, z1)
 			var d := Vector3(x1, h11, z1)
-			for p: Vector3 in [a, c, b, b, c, d]:
+			# Godot: winding horário = front face (front = −right-hand)
+			for p: Vector3 in [a, b, c, b, d, c]:
 				var slope := _slope_from_grid(p.x, p.z, heights, res, half, step)
 				st.set_color(_vertex_color(p.x, p.z, p.y, slope))
 				st.add_vertex(p)
@@ -290,6 +292,8 @@ func _mat(color: Color, roughness: float = 0.9, emissive: Color = Color.BLACK) -
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
 	m.roughness = roughness
+	# As primitivas pintam via cores por vértice (SurfaceTool.set_color)
+	m.vertex_color_use_as_albedo = true
 	if emissive != Color.BLACK:
 		m.emission_enabled = true
 		m.emission = emissive
@@ -304,6 +308,7 @@ func _build_pine() -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	_add_cylinder(st, 0.18, 2.2, 0.0, bark, 6, Transform3D.IDENTITY)
 	_add_cone(st, 1.7, 2.6, 1.6, leaf, 6, Transform3D.IDENTITY)
 	_add_cone(st, 1.25, 2.2, 3.1, leaf2, 6, Transform3D.IDENTITY)
@@ -319,6 +324,7 @@ func _build_oak() -> ArrayMesh:
 	var leaf := Color(0.28, 0.52, 0.24)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	_add_cylinder(st, 0.26, 2.6, 0.0, bark, 6, Transform3D.IDENTITY)
 	_add_sphere(st, 1.75, 3.5, leaf, 6, 4)
 	st.generate_normals()
@@ -333,6 +339,7 @@ func _build_palm() -> ArrayMesh:
 	var leaf := Color(0.24, 0.55, 0.26)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	_add_cylinder(st, 0.15, 3.6, 0.0, bark, 6, Transform3D.IDENTITY)
 	_add_cone(st, 2.0, 1.0, 3.5, leaf, 7, Transform3D.IDENTITY)
 	st.generate_normals()
@@ -346,6 +353,7 @@ func _build_dead_tree() -> ArrayMesh:
 	var bark := Color(0.4, 0.36, 0.32)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	_add_cylinder(st, 0.2, 3.4, 0.0, bark, 5, Transform3D.IDENTITY)
 	var branch1 := Transform3D(Basis(Vector3(0, 0, 1), 0.9), Vector3(0.4, 2.6, 0.0))
 	_add_cylinder(st, 0.09, 1.6, 0.0, bark, 4, branch1)
@@ -361,6 +369,7 @@ func _build_dead_tree() -> ArrayMesh:
 func _build_rock() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	var rock := Color(0.47, 0.46, 0.48)
 	var corners := [
 		Vector3(-1.0, -0.5, -0.8), Vector3(1.0, -0.5, -0.7),
@@ -381,7 +390,8 @@ func _build_rock() -> ArrayMesh:
 		var p1: Vector3 = corners[q[1]]
 		var p2: Vector3 = corners[q[2]]
 		var p3: Vector3 = corners[q[3]]
-		for p: Vector3 in [p0, p2, p1, p1, p2, p3]:
+		# Dois triângulos na mesma diagonal (p1-p3), front = −right-hand p/ fora
+		for p: Vector3 in [p0, p1, p3, p1, p2, p3]:
 			st.set_color(rock)
 			st.add_vertex(p)
 	st.generate_normals()
@@ -396,6 +406,7 @@ func _build_bush() -> ArrayMesh:
 	var leaf2 := Color(0.3, 0.5, 0.25)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	_add_sphere(st, 0.65, 0.55, leaf, 5, 3)
 	_add_sphere(st, 0.5, 0.75, leaf2, 5, 3)
 	st.generate_normals()
@@ -408,6 +419,7 @@ func _build_bush() -> ArrayMesh:
 func _build_crystal() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
 	var crystal := Color(0.62, 0.4, 0.95)
 	_add_octahedron(st, 0.45, 1.6, 0.0, crystal)
 	_add_octahedron(st, 0.3, 1.0, 0.1, crystal)
@@ -436,7 +448,7 @@ func _add_cylinder(st: SurfaceTool, radius: float, height: float, y0: float, col
 		var a1 := TAU * float(i + 1) / float(segments)
 		var p0 := xform * Vector3(cos(a0) * radius, y0 + height, sin(a0) * radius)
 		var p1 := xform * Vector3(cos(a1) * radius, y0 + height, sin(a1) * radius)
-		for p: Vector3 in [top_center, p1, p0]:
+		for p: Vector3 in [top_center, p0, p1]:
 			st.set_color(color)
 			st.add_vertex(p)
 
@@ -448,12 +460,12 @@ func _add_cone(st: SurfaceTool, radius: float, height: float, y0: float, color: 
 		var a1 := TAU * float(i + 1) / float(segments)
 		var p0 := xform * Vector3(cos(a0) * radius, y0, sin(a0) * radius)
 		var p1 := xform * Vector3(cos(a1) * radius, y0, sin(a1) * radius)
-		for p: Vector3 in [p0, apex, p1]:
+		for p: Vector3 in [p0, p1, apex]:
 			st.set_color(color)
 			st.add_vertex(p)
 		# base (apontada para -Y)
 		var center := xform * Vector3(0.0, y0, 0.0)
-		for p: Vector3 in [center, p0, p1]:
+		for p: Vector3 in [center, p1, p0]:
 			st.set_color(color)
 			st.add_vertex(p)
 
@@ -470,11 +482,11 @@ func _add_sphere(st: SurfaceTool, radius: float, y_center: float, color: Color, 
 			var v10 := _sphere_point(radius, y_center, phi1, th0)
 			var v11 := _sphere_point(radius, y_center, phi1, th1)
 			if r > 0:
-				for p: Vector3 in [v00, v11, v10]:
+				for p: Vector3 in [v00, v10, v11]:
 					st.set_color(color)
 					st.add_vertex(p)
 			if r < rings - 1:
-				for p: Vector3 in [v00, v01, v11]:
+				for p: Vector3 in [v00, v11, v01]:
 					st.set_color(color)
 					st.add_vertex(p)
 
@@ -499,16 +511,16 @@ func _add_octahedron(st: SurfaceTool, radius: float, height: float, y0: float, c
 	for i in 4:
 		var a: Vector3 = ring[i]
 		var b: Vector3 = ring[(i + 1) % 4]
-		for p: Vector3 in [a, top, b]:
+		for p: Vector3 in [a, b, top]:
 			st.set_color(color)
 			st.add_vertex(p)
-		for p: Vector3 in [b, bottom, a]:
+		for p: Vector3 in [b, a, bottom]:
 			st.set_color(color)
 			st.add_vertex(p)
 
 
 func _emit_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color) -> void:
-	# Ordem CCW vista de fora (normais para fora)
-	for p: Vector3 in [a, c, b, a, d, c]:
+	# Ordem horária vista de fora (Godot: front face = winding horário, front = −right-hand)
+	for p: Vector3 in [a, b, c, a, c, d]:
 		st.set_color(color)
 		st.add_vertex(p)

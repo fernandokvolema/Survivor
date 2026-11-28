@@ -65,6 +65,7 @@ Neste sandbox o `git-lfs` não está disponível (apt bloqueado) — binários p
 - Motivo: Terrain3D é GDExtension sem build Web (sem Emscripten aqui) e o jogo é visto via export Web. Addons seguem instalados para uso no editor.
 - Props são **MultiMesh** (~2.000 instâncias): nunca instanciar MeshInstance3D um a um.
 - Regras de teste: qualquer mudança em `generation` mantém os testes de `tests/test_island.gd` (determinismo, spawn plano, zonas, 80% dos counts).
+- **Winding (crítico — já causou bug de ilha invisível/personagem atravessando):** no Godot a **front face é o winding horário** vista de fora, logo `front = −(right-hand)`. Windings escritos com a regra da mão direita (CCW/OpenGL) ficam invertidos: render backface-culled por cima e colisão de face única só funciona de baixo. Ao emitir triângulos na mão, derivar o sinal de `front = −((v1−v0)×(v2−v0))`. `generate_normals()` usa `Plane(v0,v1,v2)` (CLOCKWISE) e, com `smooth_group` default `0`, **suaviza** por posição — para normais por face (flat, o estilo do jogo) chamar `st.set_smooth_group(-1)` logo após `begin()`. Validação: `tools/probe_front.gd` (fronts) e `tools/probe_winding.gd` (raios + queda); regressão em `tests/test_island.gd`.
 
 ## Addons e patches locais
 

@@ -114,3 +114,43 @@ func test_island_mesh_builds() -> void:
 	assert_not_null(mesh, "mesh da ilha deve existir")
 	assert_eq(mesh.get_surface_count(), 1, "ilha = 1 superfície")
 	assert_gt(mesh.get_aabb().size.x, 700.0, "ilha deve cobrir ~800m")
+
+
+func test_island_normals_point_up() -> void:
+	# Regressão do bug de winding: front = −right-hand (Godot CW). A ilha
+	# (vista de cima) precisa de normais para cima — senão é culled por cima
+	# e a colisão de face única só funciona de baixo (personagem atravessa).
+	var a: Array = _generator().build_mesh().surface_get_arrays(0)
+	var nrm: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	assert_gt(nrm.size(), 0, "ilha precisa de normais")
+	var up := 0
+	for n in nrm:
+		if n.y > 0.0:
+			up += 1
+	assert_eq(up, nrm.size(), "100%% das normais da ilha devem apontar para cima (foram %d/%d)" % [up, nrm.size()])
+
+
+func test_winding_matches_godot_convention() -> void:
+	# Godot: winding horário = front face ⇒ generate_normals produz −right-hand.
+	# Verifica ilha e cristal (convexo → referência externa confiável).
+	var gen := _generator()
+	var cases := {"ilha": gen.build_mesh(), "cristal": gen.build_prop_mesh("cristal")}
+	for label: String in cases:
+		var a: Array = (cases[label] as ArrayMesh).surface_get_arrays(0)
+		var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var nrm: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var center := Vector3.ZERO
+		for v in verts:
+			center += v
+		center /= maxf(1.0, float(verts.size()))
+		for i in range(0, verts.size(), 3):
+			var rh: Vector3 = (verts[i + 1] - verts[i]).cross(verts[i + 2] - verts[i])
+			if rh.length_squared() < 0.000001:
+				continue
+			var face_n: Vector3 = nrm[i]
+			assert_lt(rh.dot(face_n), 0.0,
+				"%s tri %d: normal deve ser −right-hand (Godot CW)" % [label, i / 3])
+			if label == "cristal":
+				var centroid: Vector3 = (verts[i] + verts[i + 1] + verts[i + 2]) / 3.0
+				assert_gt(face_n.dot(centroid - center), 0.0,
+					"%s tri %d: front deve apontar para fora" % [label, i / 3])
